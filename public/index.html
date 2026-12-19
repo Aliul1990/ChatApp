@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+
+<head>
+    <title>Socket.IO chat</title>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script>
+        $(function () {
+            var userid = sessionStorage.getItem('userid');
+            if (userid === null) {
+                window.location.replace("http://localhost:3000");
+            }
+            $('#user').text(userid);
+
+            var socket = io();
+            $('form').submit(function (e) {
+                e.preventDefault(); // prevents page reloading
+                socket.emit('chat message', userid + ': ' + $('#m').val());
+                $('#m').val('');
+                return false;
+            });
+
+            socket.on('chat message', function (msg) {
+                $('#messages').append($('<li>').text(msg));
+            });
+        });
+    </script>
+</head>
+
+<body>
+    <div id="divUser">
+        <label>Welcome, </label><span id="user"></span>
+    </div>
+    <ul id="messages"></ul>
+    <form action="">
+        <input id="m" autocomplete="off" /><button>Send</button>
+    </form>
+</body>
+
+</html>
