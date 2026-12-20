@@ -9,7 +9,8 @@
         $(function () {
             var userid = sessionStorage.getItem('userid');
             if (userid === null) {
-                window.location.replace("http://localhost:3000");
+               // window.location.replace("http://localhost:3000");
+                window.location.replace("/");
             }
             $('#user').text(userid);
 
